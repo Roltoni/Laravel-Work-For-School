@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\ContactController;
+use App\Models\Car;
 Route::get('/', function () {
     return view('welcome');
 });
@@ -25,3 +26,13 @@ Route::get('/colors', function(){
     return view('colors', ['colors' => $colors]);
 })->name('colors');
 Route::patch('posts/{post}', [PostController::class, 'updateStatus'])->name('posts.updateStatus');
+Route::get('/display-car', function () {
+
+    $car = Car::create([
+        'name' => 'BMW',
+        'year' => 2022,
+        'totalDistance' => 15000
+    ]);
+
+    return view('display-car', ['car' => $car]);
+});
