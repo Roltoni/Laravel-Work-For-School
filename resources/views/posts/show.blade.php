@@ -15,6 +15,11 @@
                 <input type="text" name="status" value="{{ $post->status }}">
                 <button type="submit">Change Status</button>
             </form>
+            <form method="POST" action="{{ route('duplicate',[$post->id]) }}">
+                @csrf
+                <button type="submit">Duplicate</button>
+            </form>
+        </div>
         </div>
     </div>
 </x-app-layout>

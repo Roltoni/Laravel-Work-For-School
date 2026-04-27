@@ -7,8 +7,6 @@ use Illuminate\Http\Request;
 
 class PostController extends Controller
 {
-    
-    
     /**
      * Show the form for creating a new resource.
     */
@@ -16,25 +14,22 @@ class PostController extends Controller
     {
         return view('posts.create');
     }
-        
         /**
          * Store a newly created resource in storage.
         */                                                  
-        public function store(Request $request)
-        {
+    public function store(Request $request)
+    {
             
-            $validated = $request->validate
-                ([
-                'title' => 'bail|required|unique:posts|max:100',
-                'content' => 'bail|required|max:255',
-                ]);
+        $validated = $request->validate([
+            'title' => 'bail|required|unique:posts|max:100',
+            'content' => 'bail|required|max:255',
+        ]);
                 
-            Post::create($validated);
+        Post::create($validated);
                 
-            return redirect()->route('index')->with('status', 'Post Posted!');
-        }
-                
-                
+        return redirect()->route('index')->with('status', 'Post Posted!');
+    }
+                         
     /**
      * Display a listing of the resource.
     */
@@ -53,7 +48,6 @@ class PostController extends Controller
         // $post = Post::find($post);
         return view('posts.show', ['post' => $post]);
     }
-    
     /**
      * Show the form for editing the specified resource.
      */
@@ -65,7 +59,6 @@ class PostController extends Controller
 
         return view('posts.edit', ['post' => $post]);
     }
-
     /**
      * Update the specified resource in storage.
      */
@@ -82,7 +75,6 @@ class PostController extends Controller
 
         return redirect()->route('index');
     }
-
     /**
      * Remove the specified resource from storage.
      */
@@ -102,5 +94,17 @@ class PostController extends Controller
         $post->save();
 
         return redirect()->route('show', $post->id);
+    }
+
+
+    public function duplicate(Post $post)
+    {
+        $newPost=Post::create([
+            'title' => 'Copy of ' . $post->title,
+            'content' => $post->content,
+            'status' => $post->status
+        ]);
+
+        return redirect()->route('show', $newPost->id);
     }
 }

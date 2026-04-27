@@ -10,14 +10,16 @@ class Car extends Model
     private $year;
     private $totalDistance;
 
-    public function __construct($name,$year,$totalDistance) {
+    public function __construct($name,$year,$totalDistance) 
+    {
         $this->name = $name;
         $this->year = $year;
         $this->totalDistance = $totalDistance;
     }
-    public function drive($distance){
+    public function drive($distance)
+    {
         $this->totalDistance+=$distance;
-        }
+    }
     public static function create($dati){
         return new self(
             $dati['name'],
@@ -34,7 +36,8 @@ class Car extends Model
     {
         return $this->year;
     }
-    public function showTotalDistance(){
+    public function getTotalDistance()
+    {
         return $this->totalDistance;
     }
 }

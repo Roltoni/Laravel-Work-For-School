@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\ContactController;
 use App\Models\Car;
+use App\Models\Event;
 Route::get('/', function () {
     return view('welcome');
 });
@@ -26,13 +27,46 @@ Route::get('/colors', function(){
     return view('colors', ['colors' => $colors]);
 })->name('colors');
 Route::patch('posts/{post}', [PostController::class, 'updateStatus'])->name('posts.updateStatus');
-Route::get('/display-car', function () {
+Route::get('/display-cars', function () 
+{
 
-    $car = Car::create([
-        'name' => 'BMW',
-        'year' => 2022,
-        'totalDistance' => 15000
+    $cars = [
+        Car::create([
+            'name' => 'BMW',
+            'year' => 2022,
+            'totalDistance' => 15000
+        ]),
+        Car::create([
+            'name' => 'Audi',
+            'year' => 2020,
+            'totalDistance' => 30000
+        ]),
+        Car::create([
+            'name' => 'Tesla',
+            'year' => 2023,
+            'totalDistance' => 5000
+        ]),
+    ];
+
+    return view('cars.index', [
+        'cars' => $cars
     ]);
+});
 
-    return view('display-car', ['car' => $car]);
+Route::post('posts/{post}/duplicate', [PostController::class, 'duplicate'])->name('duplicate');
+Route::get('/display-event', function () 
+{
+    $events = [
+            Event::create([
+                'title' => 'Vasaras koncerts',
+                'date' => "2024‑08‑15",
+                'attendeeCount' => 0
+            ]),
+            Event::create([
+                'title' => "Rīgas maratons",
+                'date' => "2025‑04‑20",
+                'attendeeCount' => 5000
+            ])
+        ];
+return $events;
 });
